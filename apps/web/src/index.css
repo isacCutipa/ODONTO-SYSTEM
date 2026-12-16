@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/courgette";
+
+/* Colores base (azul). El color de cada clínica se aplica al cargar, desde Configuración → Marca (lib/marca.tsx) */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #4a6cd8;
+  --color-brand-dark: #3a58be;
+  --color-brand-soft: #e8eefc;
+  --color-brand-claro: #7f97e8; /* tono claro de la marca: brillos y degradados */
+  --color-coral: #f47c5b;
+  --color-coral-soft: #feefea;
+  --color-ink: #14171f;
+  --color-muted: #5b6478;
+  --color-subtle: #8a92a8;
+  --color-line: #e5e8f0;
+  --color-canvas: #f3f4f8;
+  --color-ok: #15803d;
+  --color-ok-soft: #e5f5ea;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf3e1;
+  --color-danger: #d93636;
+  --color-danger-soft: #fdecec;
+  --color-info: #4a6cd8;
+  --color-info-soft: #e8eefc;
+  --color-wa: #1fa855;
+  /* Letra del letrero del consultorio, solo para el logo */
+  --font-logo: "Courgette", cursive;
+}
+
+/* Tarjetas: gris muy claro y sólido sobre el lienzo blanco (sin desenfoque: se lee mejor) */
+@utility vidrio {
+  background: #f3f4f8;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply text-ink antialiased;
+  font-family: var(--font-sans);
+  background: #e3e7f2;
+  letter-spacing: -0.005em;
+}
+h1, h2 { letter-spacing: -0.02em; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+/* Los campos de texto marcan el foco con su propio borde; el resto, con un contorno */
+:where(a, button, [role='tab'], [tabindex]):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 9999px; }
+
+/* Caras del odontograma */
+.cara { transition: fill 0.12s ease-out; }
+.cara-pintable:hover { fill: var(--tinte) !important; }
+
+/* Siluetas mientras carga: un brillo que pasa de izquierda a derecha */
+.silueta {
+  background: linear-gradient(90deg, rgba(148,163,184,0.16) 0%, rgba(148,163,184,0.30) 40%, rgba(148,163,184,0.16) 80%);
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+/* Entrada suave de tarjetas y filas, una tras otra (con animation-delay) */
+.aparecer { animation: aparecer 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@keyframes brillo { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Impresión y PDF: sin fondo, sin botones y sin sombras */
+@media print {
+  body { background: #fff !important; }
+  .no-imprimir { display: none !important; }
+  .hoja-receta, .hoja-historia { box-shadow: none !important; border-radius: 0 !important; --tw-ring-shadow: 0 0 #0000 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

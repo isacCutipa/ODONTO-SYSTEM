@@ -1,0 +1,24 @@
+# Base de datos para desarrollo local.
+#   npm run db:up    → la levanta en segundo plano
+#   npm run db:down  → la detiene (los datos se conservan en el volumen)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: odonto-family-db
+    environment:
+      POSTGRES_USER: odonto
+      POSTGRES_PASSWORD: odonto
+      POSTGRES_DB: odonto_family
+      TZ: America/Lima
+    ports:
+      - "5433:5432"   # 5433 para no chocar con un Postgres que ya tengas instalado
+    volumes:
+      - odonto_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odonto -d odonto_family"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  odonto_db:
